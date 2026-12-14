@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script>(function(s){s.dataset.zone='12487413',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rhodium</title>
+<script>
+  if(!localStorage.getItem('xcloud_settings')){
+    neitherAreTrue();
+}
+if(!localStorage.getItem('ijhbojbohbgobawobrogbwaiu')){
+    localStorage.setItem('ijhbojbohbgobawobrogbwaiu', true);
+    neitherAreTrue();
+}
+</script>
+<script src="/js/cloaking.obf.js"></script>
+<script>
+
+</script>
+    <script src="/s/rhodiumPX.js?v=1.0.1"></script>
+  <script src="/sc/controller.api.js?v=1.0.1"></script>
+  <script src="/su/rhodiumPX-utils.js?v=1.0.1"></script>
+  <script src="register-sw.js?v=1.0.1" defer></script>
+  <script src="search.js?v=1.0.1" defer></script>
+  <script src="index.js?v=1.0.1" defer></script>
+<script src="js/a.js"></script>
+<script src="js/c.js"></script>
+<script src="js/d.js"></script>
+<script src="js/e.js"></script>
+<script src="js/f.js"></script>
+<script src="js/t.js"></script>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+  }
+  canvas {
+    display: block;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+  }
+
+</style>
+<link rel="stylesheet" href="css/c.css">
+<script type="module">try {
+        await registerSW();
+    } catch (err) {
+        if (error) error.textContent = "Failed to register service worker.";
+        if (errorCode) errorCode.textContent = err.toString();
+        throw err;
+    }
+</script>
+<script>
+  function gtagLoad(){
+var script = document.createElement('script');
+        script.src = 'https://www.googletagmanager.com/gtag/js?id=G-WWD7JY1HFY'; 
+        script.async = true;
+
+         document.head.appendChild(script);
+
+      
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+  
+        gtag('config', 'G-WWD7JY1HFY');
+        console.log('Google Analytics Loaded');}
+gtagLoad();
+
+</script>
+</head>
+<body class="hide-music" stlye='margin: 0; padding: 0;'>
+<canvas id="gl"></canvas>
+<script id="vert" type="x-shader/x-vertex">attribute vec2 a_pos;void main() { gl_Position = vec4(a_pos, 0.0, 1.0);}</script>
+<script id="frag" type="x-shader/x-fragment">
+precision highp float;uniform vec2 u_res; uniform float u_time; float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y);}float noise(in vec2 p) { vec2 i = floor(p); vec2 f = fract(p); vec2 u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0); float a = hash(i + vec2(0.0, 0.0)); float b = hash(i + vec2(1.0, 0.0)); float c = hash(i + vec2(0.0, 1.0)); float d = hash(i + vec2(1.0, 1.0)); return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);}float fbm(in vec2 p) { float v = 0.0; float a = 0.5; const mat2 m = mat2( 0.8, 0.6, -0.6, 0.8 ); for (int i = 0; i < 3; i++) { v += a * noise(p); p = m * p * 2.0; a *= 0.5; } return v;}
+#define BRIGHTNESS     2.1    
+#define LAYERS         7.0    
+#define STEP_PER_LAYER 0.018  
+#define BLEND_SOFTNESS 0.5    
+#define SPEED          0.09  
+#define SPARK_STRENGTH 0.30   
+#define VIGNETTE_AMT   0.45   
+#define BLUE_TINT       1.0    
+void main() { vec2 uv = gl_FragCoord.xy / u_res.xy; vec2 p = (uv - 0.5) * vec2(u_res.x / u_res.y, 1.0); float t = u_time * SPEED; const mat2 rot = mat2(0.95, 0.31, -0.31, 0.95); vec2 sp = rot * p * 1.4 + vec2(t, t * 0.6); float f = fbm(sp); float field = clamp(f, 0.0, 1.0); field = pow(field, 1.1); float layerIdx = floor(field * LAYERS); float baseLevel = layerIdx * STEP_PER_LAYER; float localPos = fract(field * LAYERS); float blend = smoothstep(0.55, 0.95, localPos); float nextLevel = (layerIdx + 1.0) * STEP_PER_LAYER; float v = mix(baseLevel, nextLevel, blend * BLEND_SOFTNESS); v *= BRIGHTNESS; float d = length(p) * 0.55; float vignette = smoothstep(1.05, 0.25, d); v *= mix(1.0 - VIGNETTE_AMT, 1.0, vignette); vec3 baseColor = mix(vec3(0.85), vec3(0.78, 0.85, 1.00), BLUE_TINT); vec3 deepColor = mix(vec3(0.70), vec3(0.62, 0.65, 0.72), BLUE_TINT); vec3 colorTint = mix(deepColor, baseColor, smoothstep(0.0, 0.08, v)); vec3 col = colorTint * v; float spark = smoothstep(0.07, 0.10, v); col += spark * vec3(0.05, 0.08, 0.14) * SPARK_STRENGTH; float dither = (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0; col += dither; gl_FragColor = vec4(col, 1.0);}</script>
+
+<script id='particlesScript' src="/bg/main.js">
+</script>
+<div id="mainApp"></div>
+    
+<div id="app">
+<noscript>
+    What are we doing with no js in the big 26 😭 Pipe down meemaw
+  </noscript>
+  
+    <div id="homepagefull" style="top: -100px; position: relative" class="logo-wrapper flex-center header-center">
+    
+      <span id='logiggleso' style="position: relative; display: inline-block;"><img class="logo cache-img" src="/css/Rhodium.webp" alt="logo" /></span><span onclick="a('/cl/settings.html')" id="settingsButton"><img src="svg/gear-solid.svg"/></span>
+    
+    <p style="height: 24px; position: relative; top: -10px;" id="splash-text" onclick="splashText()">Click for your free splash text!</p>
+    <form id="sj-form" autocomplete="off">
+    <input
+      id="sj-search-engine"
+      value="https://www.google.com/search?q=%s"
+      type="hidden"
+    />
+    <input id="sj-address" type="text" placeholder="Search the web freely" />
+  </form>
+  
+  
+  <div class="desc left-margin">
+    <p id="sj-error"></p>
+    <pre id="sj-error-code"></pre>
+  </div>
+  <br>
+  <div id="bookmarks"></div>
+  <p><p onclick="a('rhodiumEmbed/terms.html')" style='color:#4ab8cc; text-decoration: underline;'>Privacy Policy / Terms of Service</p></p>
+  </div>
+<script src="js/b.js"></script>
+<!--<script src="https://cdn.jsdelivr.net/gh/docklib/partners@master/partner-45e1e4e7.js"></script>-->
+  </div>
+<div id="nav">
+    
+</div>
+    <div class="miniplayer" id="miniplayer">
+      <!--<span class="mp-left">-->
+        <div class="mp-top">
+            <input type="text" id="searchInput" class="search-input" placeholder="Search for a song...">
+            <button class="collapse-btn" onclick="togglePlayer()"><i class="ri-arrow-down-s-line"></i></button>
+        </div>
+
+        <div class="mp-results" id="results">
+            <div style="color: #333; padding: 10px; text-align: center; font-size: 9px; letter-spacing: 0;">Type to search</div>
+        </div><!--</span>
+        <span class="mp-right">-->
+        <div class="mp-bottom">
+            <div class="player-art" id="cover-img">
+                <i class="ri-music-2-line"></i>
+            </div>
+            <div class="player-info">
+                <div class="title" id="song-name">No track</div>
+                <div class="artist" id="artist-name">Search to play</div>
+            </div>
+            <div class="player-controls">
+                <button id="prevBtn"><i class="ri-skip-back-mini-fill"></i></button>
+                <button class="play-btn" id="playBtn"><i class="ri-play-fill"></i></button>
+                <button id="nextBtn"><i class="ri-skip-forward-mini-fill"></i></button>
+            </div>
+            <div class="time-display" id="timeDisplay">0:00</div>
+            <button class="search-toggle-btn" onclick="togglePlayer()"><i class="ri-search-line"></i></button>
+        </div>
+        
+        <div class="progress-bar" id="progressBar">
+            <div class="progress-inner" id="progressFill"></div>
+        </div><!--</span>-->
+    </div>
+<!--<script src="js/m.js"></script>-->
+
+<script>
+  placeSpanAtCorner('settingsButton', 'logiggleso', 'top-right', '', {
+      top: '65px',
+  right: '30px',
+});
+</script>
+
+</body>
+</html>
